@@ -1,0 +1,28 @@
+REPOVAULT DESKTOP SHORTCUT — WINDOWS
+
+WHAT THIS PACKAGE DOES
+Creates a RepoVault shortcut on your Windows desktop with a custom icon. Double-clicking the shortcut opens RepoVault in a clean browser app window (without the usual browser tabs/address bar) using Microsoft Edge or Google Chrome.
+
+INSTALL
+1. Extract the complete ZIP to a permanent folder, for example:
+   C:\Apps\RepoVault
+   Do not delete or move the extracted folder after installing the shortcut.
+2. Open the extracted RepoVault_Desktop folder.
+3. Right-click "Install Desktop Shortcut.ps1" and choose "Run with PowerShell".
+   If Windows asks for permission, approve running this local script.
+4. A "RepoVault" shortcut will appear on your desktop.
+5. Double-click the desktop RepoVault icon whenever you want to open the app.
+
+IF WINDOWS BLOCKS THE SCRIPT
+Open PowerShell in the extracted folder and run:
+   powershell -ExecutionPolicy Bypass -File ".\Install Desktop Shortcut.ps1"
+
+UNINSTALL SHORTCUT
+Run "Uninstall Desktop Shortcut.ps1". This removes only the desktop shortcut. It does not delete your app or saved browser data.
+
+IMPORTANT
+- This package creates a desktop shortcut and app-style window; it is not a standalone compiled .exe installer.
+- Microsoft Edge or Google Chrome is required for the clean app window. If neither is found, the shortcut opens index.html in the default browser.
+- Keep the extracted RepoVault folder in place because the desktop shortcut launches the app from that folder.
+- Your repository library remains stored in the browser's local storage. Export JSON backups from RepoVault regularly.
+- Internet is required for GitHub metadata lookup. Manual URL saving works if GitHub lookup is unavailable.

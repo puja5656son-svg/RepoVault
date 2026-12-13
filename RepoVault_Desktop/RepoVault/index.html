@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RepoVault — GitHub Library</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">⌘</div><div><b>RepoVault</b><small>YOUR GITHUB LIBRARY</small></div></div>
+    <button class="nav-item active" data-view="all"><span>▦</span> All repositories <em id="allCount">0</em></button>
+    <button class="nav-item" data-view="starred"><span>★</span> Starred <em id="starCount">0</em></button>
+    <button class="nav-item" data-view="recent"><span>◷</span> Recently added</button>
+    <div class="side-label">YOUR LIBRARY</div>
+    <button class="nav-item" data-view="collections"><span>▤</span> Collections</button>
+    <button class="nav-item" data-view="tags"><span>#</span> Tags</button>
+    <div class="sidebar-bottom">
+      <div class="storage-card"><div class="storage-icon">⬡</div><b>Stored on this device</b><p>Your library stays in this browser. Export backups regularly.</p><button id="exportSide" class="text-button">Export backup ↗</button></div>
+      <div class="version">REPOVAULT · 1.0.0</div>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div class="crumb">Workspace <span>/</span> <b id="crumbName">All repositories</b></div><div class="top-actions"><button class="icon-button" id="helpBtn" title="Help">?</button><button class="primary" id="addTop">＋ Add repository</button></div></header>
+    <section class="content">
+      <div class="welcome"><div><div class="eyebrow">YOUR PERSONAL GITHUB LIBRARY</div><h1 id="pageTitle">All repositories</h1><p id="pageSubtitle">Keep the projects you discover organised, searchable, and ready for later.</p></div><div class="github-pill"><span>●</span> Public GitHub repositories</div></div>
+      <div class="stats"><div class="stat"><span>Total saved</span><b id="statTotal">0</b><small>In your library</small></div><div class="stat"><span>Starred</span><b id="statStarred">0</b><small>Your top picks</small></div><div class="stat"><span>Collections</span><b id="statCollections">0</b><small>Custom groups</small></div><div class="stat"><span>Languages</span><b id="statLanguages">0</b><small>Represented</small></div></div>
+      <div class="toolbar"><div class="search-wrap"><span>⌕</span><input id="searchInput" placeholder="Search repositories, descriptions, tags…"></div><select id="sortSelect"><option value="added">Recently added</option><option value="updated">Recently updated</option><option value="stars">Most stars</option><option value="name">Name A–Z</option></select><button class="filter-btn" id="filterBtn">☷ Filters</button></div>
+      <div class="filter-panel hidden" id="filterPanel"><label>Language<select id="languageFilter"><option value="">Any language</option></select></label><label>Collection<select id="collectionFilter"><option value="">All collections</option></select></label><label>Star status<select id="starFilter"><option value="">All</option><option value="yes">Starred only</option><option value="no">Not starred</option></select></label><button class="text-button" id="clearFilters">Clear filters</button></div>
+      <div class="section-head"><div><h2 id="listHeading">Your saved repositories</h2><span id="resultCount">0 repositories</span></div><button class="text-button" id="newCollection">＋ New collection</button></div>
+      <div id="repoGrid" class="repo-grid"></div>
+      <div id="emptyState" class="empty hidden"><div class="empty-art">⌘</div><h3>Your library starts here</h3><p>Save a public GitHub repository by pasting its URL. Add notes, tags and collections so you can find it again.</p><button class="primary" id="emptyAdd">＋ Save your first repository</button></div>
+    </section>
+  </main>
+</div>
+<div class="modal-backdrop hidden" id="repoModal"><div class="modal"><div class="modal-head"><div><div class="eyebrow">ADD TO YOUR LIBRARY</div><h2 id="repoModalTitle">Save a repository</h2></div><button class="close" data-close="repoModal">×</button></div>
+<form id="repoForm"><label>GitHub repository URL<input id="repoUrl" placeholder="https://github.com/owner/repository" required></label><div class="hint">Paste a public repository URL. RepoVault will try to fetch its details from GitHub.</div><div id="fetchStatus" class="fetch-status"></div>
+<div class="form-grid"><label>Custom name (optional)<input id="customName" placeholder="Use GitHub repository name"></label><label>Collection<select id="repoCollection"><option value="">No collection</option></select></label></div>
+<label>Tags <input id="repoTags" placeholder="e.g. dashboard, ai, tools — comma separated"></label>
+<label>Personal notes<textarea id="repoNotes" rows="3" placeholder="Why did you save this? What do you want to try?"></textarea></label>
+<div class="modal-actions"><button type="button" class="secondary" data-close="repoModal">Cancel</button><button class="primary" id="saveRepoBtn" type="submit">Save repository</button></div></form></div></div>
+<div class="modal-backdrop hidden" id="collectionModal"><div class="modal small-modal"><div class="modal-head"><div><div class="eyebrow">ORGANISE YOUR LIBRARY</div><h2>New collection</h2></div><button class="close" data-close="collectionModal">×</button></div><form id="collectionForm"><label>Collection name<input id="collectionName" placeholder="e.g. Developer tools" required></label><label>Description<input id="collectionDesc" placeholder="What belongs in this collection?"></label><div class="modal-actions"><button type="button" class="secondary" data-close="collectionModal">Cancel</button><button class="primary">Create collection</button></div></form></div></div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body></html>
